@@ -12,7 +12,7 @@ function diff(target: number) {
   return { d, h, m };
 }
 
-/** Contagem regressiva até o início (03/12, 19h30, horário de Belém). */
+/** Contagem regressiva até o início (03/12, 19h, horário de Belém). */
 export function Countdown() {
   const target = new Date(event.startsAt).getTime();
   const [left, setLeft] = useState<ReturnType<typeof diff> | undefined>(undefined);

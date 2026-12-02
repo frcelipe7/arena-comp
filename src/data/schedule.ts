@@ -10,12 +10,12 @@ export const schedule: ScheduleDay[] = [
     weekday: "Quinta-feira",
     label: "Dia 1",
     summary: "Abertura, Algoritmo Natural e etapa inicial da Maratona de Programação.",
-    startTime: "19h30",
+    startTime: "19h",
     endTime: null,
     items: [
       {
         id: "d1-inicio",
-        time: "19h30",
+        time: "19h",
         title: "Início da programação",
         responsible: "Comissão organizadora",
         note: "No início de cada dia é registrada a presença dos discentes, com a indicação do grupo (art. 4º, § 1º).",
@@ -49,7 +49,7 @@ export const schedule: ScheduleDay[] = [
     notices: [
       {
         tone: "pending",
-        text: "Os horários de cada atividade do primeiro dia serão confirmados pela organização. Está confirmado apenas o início, às 19h30.",
+        text: "Os horários de cada atividade do primeiro dia serão confirmados pela organização. Está confirmado apenas o início, às 19h.",
       },
     ],
   },

@@ -20,84 +20,66 @@ site-pronto/arena-comp/
 
 ## Como colocar o site no ar
 
+O site foi preparado para a **raiz** de um domínio ou subdomínio: **https://arenacomp.feliperaphael.com.br/**
+
 ### 1. Copie os arquivos
 
-Pegue a pasta **`site-pronto/arena-comp`** (ou descompacte o `arena-comp-site.zip`, que contém a mesma pasta `arena-comp`).
-
-Coloque a pasta `arena-comp` **dentro da pasta pública do servidor web** (a mesma pasta onde fica o `index.html` do site principal). Exemplos:
-
-| Servidor | Onde colocar |
-| --- | --- |
-| Nginx (padrão) | `/var/www/html/arena-comp/` |
-| Apache (padrão) | `/var/www/html/arena-comp/` |
-| Hospedagem com painel (cPanel etc.) | `public_html/arena-comp/` |
-
-Confira se ficou assim (o `index.html` precisa estar **direto** dentro de `arena-comp`):
+Copie **tudo o que está dentro** de `site-pronto/arena-comp/` para a pasta pública do domínio. Não copie a pasta `arena-comp` em si, só o conteúdo. O resultado deve ficar assim:
 
 ```
-pasta-publica-do-servidor/
-└── arena-comp/
-    ├── index.html
-    ├── 404.html
-    ├── _next/
-    ├── brand/
-    ├── docs/
-    ├── cronograma/
-    ├── equipes/
-    └── ...
+/var/www/arenacomp.feliperaphael.com.br/
+├── index.html
+├── 404.html
+├── _next/
+├── brand/
+├── docs/
+├── cronograma/
+└── ...
 ```
 
-### 2. Acesse
+### 2. Configure o servidor
 
-Abra no navegador: **`https://SEU-DOMINIO/arena-comp/`**
-
-Pronto. Na maioria dos servidores não é preciso configurar mais nada.
-
-> **Importante:** o site foi preparado para funcionar no endereço **`/arena-comp/`**. Se ele for colocado em outro endereço (por exemplo, na raiz de um domínio ou em `/arenacomp`), as páginas abrem sem estilo. Nesse caso, peça um novo pacote informando o endereço final (veja "Gerar um novo pacote", mais abaixo).
-
-### 3. Só se precisar: configuração do Nginx
-
-Se o servidor já tiver uma regra que redireciona tudo para o `index.html` do site principal (comum em sites feitos com React/Vue), o portal pode abrir em branco. Para resolver, acrescente dentro do bloco `server { ... }` do site, **antes** do `location /`:
+Exemplo para Nginx (também em [`deploy/nginx-arena-comp.conf`](deploy/nginx-arena-comp.conf)):
 
 ```nginx
-location = /arena-comp {
-    return 301 /arena-comp/;
-}
+server {
+    listen 80;
+    listen [::]:80;
+    server_name arenacomp.feliperaphael.com.br;
 
-location ^~ /arena-comp/ {
-    try_files $uri $uri/ =404;
-    error_page 404 /arena-comp/404.html;
-}
+    root /var/www/arenacomp.feliperaphael.com.br;
+    index index.html;
 
-location ^~ /arena-comp/_next/static/ {
-    expires 1y;
-    add_header Cache-Control "public, immutable";
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    error_page 404 /404.html;
+
+    location /_next/static/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
 }
 ```
 
-Depois, teste e recarregue o Nginx:
+Teste e recarregue:
 
 ```bash
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-Se a pasta `arena-comp` ficar **fora** da pasta pública do site, adicione `alias` com o caminho dela nos dois últimos blocos (com a barra no final). Exemplo:
+Para ativar o HTTPS com o Certbot:
 
-```nginx
-location ^~ /arena-comp/ {
-    alias /var/www/outra-pasta/arena-comp/;
-    try_files $uri $uri/ =404;
-    error_page 404 /arena-comp/404.html;
-}
+```bash
+sudo certbot --nginx -d arenacomp.feliperaphael.com.br
 ```
 
-### Como saber se deu certo
+### 3. Acesse
 
-- `https://SEU-DOMINIO/arena-comp/` abre a página inicial colorida, com o mascote.
-- Os menus (Cronograma, Equipes, Desafios…) abrem normalmente.
-- O link "Baixar regimento (PDF)" baixa o arquivo.
+Abra **https://arenacomp.feliperaphael.com.br/**. A página inicial deve aparecer colorida e com o mascote.
 
-Se a página abrir **sem cores/estilo**, os arquivos estão num endereço diferente de `/arena-comp/` ou alguma regra do servidor está desviando os arquivos `.js` e `.css` (veja o passo 3).
+Se abrir **sem cores**, confira se o `index.html` e a pasta `_next` estão direto na pasta pública. O site não funciona em uma subpasta (como `/arena-comp/`) sem gerar um novo pacote.
 
 ---
 
@@ -120,9 +102,9 @@ Node.js 20 ou superior.
 
 ```bash
 npm install
-npm run dev        # desenvolvimento: http://localhost:3000/arena-comp/
+npm run dev        # desenvolvimento: http://localhost:3000/
 npm run build      # gera a pasta out/ (baixa antes a planilha e a lista de fotos)
-npm run preview    # testa a pasta out/ em http://localhost:3000/arena-comp/
+npm run preview    # testa a pasta out/ em http://localhost:3000/
 ```
 
 ### Gerar um novo pacote
@@ -131,14 +113,13 @@ npm run preview    # testa a pasta out/ em http://localhost:3000/arena-comp/
 2. Substitua o conteúdo de `site-pronto/arena-comp/` pelo conteúdo de `out/`.
 3. Se for enviar compactado: gere `arena-comp-site.zip` com `site-pronto/LEIA-ME.txt` e a pasta `arena-comp`.
 
-Para outro endereço de publicação, defina a subpasta no build:
+O padrão é a raiz do domínio. Para publicar em uma subpasta:
 
 ```bash
 PUBLIC_BASE_PATH="/outro-caminho" npm run build   # https://dominio/outro-caminho/
-PUBLIC_BASE_PATH="" npm run build                 # raiz do domínio
 ```
 
-Os metadados de compartilhamento usam `https://feliperaphael.com.br`; para outro domínio, defina `NEXT_PUBLIC_SITE_URL`.
+Os metadados de compartilhamento usam `https://arenacomp.feliperaphael.com.br`; para outro domínio, defina `NEXT_PUBLIC_SITE_URL`.
 
 ### Placar (Google Sheets)
 

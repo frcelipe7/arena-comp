@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 import path from "node:path";
 
-// Subpasta de publicação (padrão /arena-comp). Para a raiz do domínio: PUBLIC_BASE_PATH="".
-const basePath = (process.env.PUBLIC_BASE_PATH ?? "/arena-comp").replace(/\/+$/, "");
+// Publicado na raiz do domínio. Para uma subpasta: PUBLIC_BASE_PATH="/subpasta".
+const basePath = (process.env.PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   // Site estático: o build gera a pasta out/.

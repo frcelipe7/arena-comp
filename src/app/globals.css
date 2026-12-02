@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "../../site-pronto";
+@source not "../../out";
 
 /*
   Identidade Arena Comp 2026

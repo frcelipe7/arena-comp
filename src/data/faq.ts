@@ -25,7 +25,7 @@ export const faq: FaqCategory[] = [
         id: "horario",
         question: "Qual será o horário?",
         answer: [
-          "No dia 03 de dezembro a programação começa às 19h30. Os horários de cada atividade desse dia ainda serão confirmados pela organização.",
+          "No dia 03 de dezembro a programação começa às 19h. Os horários de cada atividade desse dia ainda serão confirmados pela organização.",
           "No dia 04, as atividades vão das 14h às 17h, com registro de presença e montagem das bancadas a partir das 13h40.",
         ],
         links: [{ label: "Ver cronograma completo", href: "/cronograma" }],

@@ -7,7 +7,7 @@ import { event } from "@/data/event";
 
 export const metadata: Metadata = {
   title: "Cronograma",
-  description: "Programação da Arena Comp 2026: dia 03 de dezembro a partir das 19h30 e dia 04 de dezembro das 14h às 17h, na UEPA Campus Parauapebas.",
+  description: "Programação da Arena Comp 2026: dia 03 de dezembro a partir das 19h e dia 04 de dezembro das 14h às 17h, na UEPA Campus Parauapebas.",
   openGraph: { title: "Cronograma | Arena Comp 2026" },
 };
 

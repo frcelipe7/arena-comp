@@ -86,7 +86,7 @@ export function Hero() {
               </dt>
               <dd className="mt-1">
                 <span className="block text-3xl font-extrabold tracking-tight text-navy">03 dez</span>
-                <span className="text-sm font-semibold text-navy">a partir das 19h30</span>
+                <span className="text-sm font-semibold text-navy">a partir das 19h</span>
               </dd>
             </div>
             <div className="p-4">

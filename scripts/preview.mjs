@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Serve a pasta out/ no mesmo caminho da VPS (basePath), para testar o build estático.
-// Uso: npm run preview  →  http://localhost:3000/arena-comp/
+// Serve a pasta out/ para testar o build estático.
+// Uso: npm run preview  →  http://localhost:3000/
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
-const base = (process.env.PUBLIC_BASE_PATH ?? "/arena-comp").replace(/\/+$/, "");
+const base = (process.env.PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
 const root = path.resolve("out");
 const port = Number(process.env.PORT ?? 3000);
 const types = {
@@ -36,7 +36,7 @@ async function resolveFile(urlPath) {
 
 createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");
-  if (url.pathname === "/" || url.pathname === base) {
+  if (base && (url.pathname === "/" || url.pathname === base)) {
     res.writeHead(302, { Location: base + "/" }).end();
     return;
   }

@@ -1,35 +1,40 @@
 ARENA COMP 2026 - COMO COLOCAR O SITE NO AR
 ============================================
 
-O site e estatico (HTML, CSS, JS, imagens e PDFs). Nao precisa de banco de
-dados, PHP ou Node.js no servidor.
+O site e estatico: nao precisa de banco de dados, PHP ou Node.js no servidor.
 
-1) Copie a pasta "arena-comp" deste pacote para dentro da pasta publica do
-   servidor web (onde fica o index.html do site principal). Exemplos:
-     Nginx/Apache:  /var/www/html/arena-comp/
-     cPanel:        public_html/arena-comp/
-   O arquivo index.html precisa ficar direto dentro de "arena-comp".
+1) Copie TUDO o que esta DENTRO da pasta "arena-comp" para a pasta publica do
+   dominio. Exemplo: /var/www/arenacomp.feliperaphael.com.br/
+   O index.html e a pasta _next precisam ficar direto nessa pasta.
 
-2) Acesse: https://SEU-DOMINIO/arena-comp/
+2) Configure o servidor. Exemplo para Nginx:
 
-IMPORTANTE: o site foi preparado para o endereco /arena-comp/. Em outro
-endereco as paginas abrem sem estilo; nesse caso, peca um novo pacote.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name arenacomp.feliperaphael.com.br;
 
-SE ABRIR EM BRANCO OU SEM ESTILO NO NGINX: o servidor provavelmente tem uma
-regra que manda tudo para o index.html do site principal. Acrescente no bloco
-"server { ... }", antes do "location /":
+    root /var/www/arenacomp.feliperaphael.com.br;
+    index index.html;
 
-    location = /arena-comp {
-        return 301 /arena-comp/;
-    }
-
-    location ^~ /arena-comp/ {
+    location / {
         try_files $uri $uri/ =404;
-        error_page 404 /arena-comp/404.html;
     }
 
-Depois: sudo nginx -t && sudo systemctl reload nginx
+    error_page 404 /404.html;
 
-O placar e a galeria de fotos sao atualizados pelo Google (planilha e Drive),
-direto no navegador de quem acessa. Nao e preciso mexer no servidor durante
-o evento.
+    location /_next/static/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+}
+
+   Depois: sudo nginx -t && sudo systemctl reload nginx
+   HTTPS:  sudo certbot --nginx -d arenacomp.feliperaphael.com.br
+
+3) Acesse: https://arenacomp.feliperaphael.com.br/
+
+O site funciona na raiz do dominio. Em uma subpasta ele abre sem estilo.
+
+O placar e a galeria sao lidos do Google direto no navegador. Nao e preciso
+mexer no servidor durante o evento.

@@ -15,7 +15,7 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://feliperaphael.com.br";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://arenacomp.feliperaphael.com.br";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

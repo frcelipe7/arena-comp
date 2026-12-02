@@ -47,7 +47,7 @@ export default function RegulamentoPage() {
         <Notice tone="pending" className="max-w-3xl">
           <strong className="font-semibold">Datas atualizadas:</strong> o PDF do regimento foi publicado com as datas
           originais (26 e 27 de novembro, das 14h às 17h). Prevalecem as novas datas: <strong>03 de dezembro, a partir
-          das 19h30</strong>, e <strong>04 de dezembro, das 14h às 17h</strong>. As demais regras continuam valendo.
+          das 19h</strong>, e <strong>04 de dezembro, das 14h às 17h</strong>. As demais regras continuam valendo.
         </Notice>
 
         <section aria-labelledby="essencial" className="mt-14">

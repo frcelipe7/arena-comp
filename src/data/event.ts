@@ -20,9 +20,9 @@ export const event = {
   location: "UEPA, Campus Parauapebas",
   datesLabel: "03 e 04 de dezembro de 2026",
   /** Início confirmado do evento (horário de Belém, UTC-3). */
-  startsAt: "2026-12-03T19:30:00-03:00",
+  startsAt: "2026-12-03T19:00:00-03:00",
   days: [
-    { id: "dia-1", date: "2026-12-03", short: "03 dez", weekday: "Quinta-feira", hours: "A partir das 19h30" },
+    { id: "dia-1", date: "2026-12-03", short: "03 dez", weekday: "Quinta-feira", hours: "A partir das 19h" },
     { id: "dia-2", date: "2026-12-04", short: "04 dez", weekday: "Sexta-feira", hours: "14h às 17h (presença a partir das 13h40)" },
   ],
   stats: [

@@ -45,7 +45,7 @@ export const ruleChapters: RuleChapter[] = [
     articles: [
       {
         ref: "Art. 4º",
-        text: "A Arena Comp 2026 será realizada nos dias 03 e 04 de dezembro de 2026, nas dependências da UEPA, Campus Parauapebas. No dia 03 a programação começa às 19h30; no dia 04, das 14h às 17h.",
+        text: "A Arena Comp 2026 será realizada nos dias 03 e 04 de dezembro de 2026, nas dependências da UEPA, Campus Parauapebas. No dia 03 a programação começa às 19h; no dia 04, das 14h às 17h.",
         updated:
           "Data e horário atualizados. O texto original do regimento indicava 26 e 27 de novembro, das 14h às 17h.",
       },
